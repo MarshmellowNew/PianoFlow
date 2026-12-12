@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Piano Flow</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="theme-color" content="#000000">
+</head>
+<body>
+<canvas id="view" aria-label="Падающие ноты и клавиатура"></canvas>
+<svg hidden xmlns="http://www.w3.org/2000/svg"><symbol id="i-hand" viewBox="0 0 24 24"><path d="M7 21v-6.5L4.5 11a1.3 1.3 0 012-1.5L8 11V5a1.3 1.3 0 012.6 0v5V3.8a1.3 1.3 0 012.6 0V10V4.6a1.3 1.3 0 012.6 0V11V7a1.3 1.3 0 012.6 0v8c0 3.3-2 6-5 6z"/></symbol><symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/></symbol><symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17v-6a6 6 0 0112 0v6l1.5 2h-15zM10 21.5h4"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.9 5.6L18.5 10.5 12.9 12.4 11 18l-1.9-5.6L3.5 10.5 9.1 8.6zM18.5 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2.5 3.5L17 12H6"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2.5 9L12 5l9.5 4-9.5 4zM6.5 11v5c3 2.500 8 2.500 11 0v-5M21.5 9v6"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol><symbol id="i-stairs" viewBox="0 0 24 24"><path d="M3 20h4.500v-4.500H12V11h4.500V6.500H21"/></symbol><symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.500"/><rect x="16.500" y="14" width="4" height="6" rx="1.500"/></symbol><symbol id="i-history" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.5-5.8L4 8.500M4 4v4.500h4.500M12 8v4.500l3 2"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.6-4.8 2.6.9-5.4L4.2 9.700l5.4-.8z"/></symbol><symbol id="i-midi" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M12 10v7M9 14.500l3 3 3-3"/></symbol><symbol id="i-sheet" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4M13.5 16.500V10l2 1.500"/><ellipse cx="11.5" cy="16.5" rx="2" ry="1.500" fill="currentColor"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.500-6.5 9.5-6.5 9.5 6.500 9.5 6.5-3.5 6.5-9.5 6.5S2.500 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-ear" viewBox="0 0 24 24"><path d="M6.500 9a5.5 5.5 0 0 1 11 0c0 3.500-3.5 4-3.5 7.5a3.200 3.2 0 0 1-6 1.500M9.500 9.500a2.500 2.5 0 0 1 5 0c0 1.800-2 2-2 3.500"/></symbol><symbol id="i-drum" viewBox="0 0 24 24"><ellipse cx="12" cy="11" rx="8" ry="3"/><path d="M4 11v6c0 1.700 3.600 3 8 3s8-1.300 8-3v-6M8 3l3.500 6M16 3l-3.500 6"/></symbol><symbol id="i-chord" viewBox="0 0 24 24"><path d="M16 19V4"/><ellipse cx="11.5" cy="7" rx="4.500" ry="2.400" fill="currentColor"/><ellipse cx="11.5" cy="13" rx="4.500" ry="2.400" fill="currentColor"/><ellipse cx="11.5" cy="19" rx="4.500" ry="2.400" fill="currentColor"/></symbol><symbol id="i-interval" viewBox="0 0 24 24"><path d="M7 20V4M4 7l3-3 3 3M4 17l3 3 3-3"/><circle cx="17" cy="6" r="2.5" fill="currentColor"/><circle cx="17" cy="18" r="2.5" fill="currentColor"/></symbol><symbol id="i-sharp" viewBox="0 0 24 24"><path d="M9.500 4v16M15 3v16M5.500 10.500l13-3M5.500 16.500l13-3"/></symbol><symbol id="i-glasses" viewBox="0 0 24 24"><circle cx="6.5" cy="14" r="3.500"/><circle cx="17.5" cy="14" r="3.500"/><path d="M10 14c1-1.200 3-1.200 4 0M3 14l2-8M21 14l-2-8"/></symbol><symbol id="i-free" viewBox="0 0 24 24"><path d="M8 13V6a1.500 1.500 0 0 1 3 0v5V5a1.500 1.500 0 0 1 3 0v6V7a1.500 1.500 0 0 1 3 0v8c0 3.500-2 6-5.500 6S7 19 4.500 14.500c-.8-1.500 1-3 2.500-1.500z"/></symbol><symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol><symbol id="i-score" viewBox="0 0 24 24"><path d="M3 5h18M3 9h18M3 13h18M3 17h18"/><ellipse cx="9" cy="17" rx="2.5" ry="2" fill="currentColor"/><path d="M11.5 17V6"/></symbol><symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V8h16v9h-3M7 14h10v7H7z"/></symbol><symbol id="i-library" viewBox="0 0 24 24"><path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 5l3.5-1 3 15-3.5 1z"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L4 12l5 5M4 12h10a6 6 0 0 1 6 6"/></symbol><symbol id="i-piano" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M9 14v5M15 14v5M8 5v9h2V5M14 5v9h2V5"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 11v2M7 8v8M11 4v16M15 7v10M19 10v4M22 11.5v1"/></symbol><symbol id="i-note" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></symbol><symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol><symbol id="i-wait" viewBox="0 0 24 24"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></symbol><symbol id="i-a" viewBox="0 0 24 24"><path d="M9 4H5v16h4M13 12h8M17 8l4 4-4 4"/></symbol><symbol id="i-b" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M3 12h8M7 8l-4 4 4 4"/></symbol><symbol id="i-rec" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol><symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-full" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol><symbol id="i-keys" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM9.3 13v7M14.7 13v7M8 4v9h3V4M13 4v9h3V4"/></symbol><symbol id="i-tempo" viewBox="0 0 24 24"><path d="M9 3h6l3 18H6zM12 15l6-9M7 17h10"/></symbol></svg>
+<header>
+  <button id="play" aria-label="Играть"><svg aria-hidden="true"><use href="#i-play"/></svg><span class="t">Играть</span></button><button id="stop" class="tool"><svg aria-hidden="true"><use href="#i-stop"/></svg><span class="t">Стоп</span></button>
+  <div class="timeline"><input id="seek" type="range" min="0" max="1" step="0.01" value="0" aria-label="Позиция"><span id="time">0:00</span></div>
+  <button id="wait" class="tool"><svg aria-hidden="true"><use href="#i-wait"/></svg><span class="t">Ждать меня</span></button><button id="view2" class="tool"><svg aria-hidden="true"><use href="#i-score"/></svg><span class="t">Ноты</span></button><button id="gear" class="tool"><svg aria-hidden="true"><use href="#i-sliders"/></svg><span class="t">Меню</span></button>
+</header>
+<div id="card" aria-live="off"><div><span>Играете</span><b id="now"></b></div><div><span>Дальше</span><b id="next"></b></div></div>
+<main id="score" hidden><button class="paperToggle round" aria-label="Белый или черный нотный лист" title="Белый или черный лист"><svg aria-hidden="true"><use href="#i-contrast"/></svg></button><div id="paper"></div></main>
+<div id="editor" class="panel" hidden><button class="ed" data-edit="pitch" data-value="1" title="Выше на полутон">♯ Выше</button><button class="ed" data-edit="pitch" data-value="-1" title="Ниже на полутон">♭ Ниже</button><button class="ed" data-edit="pitch" data-value="12" title="На октаву выше">8↑</button><button class="ed" data-edit="pitch" data-value="-12" title="На октаву ниже">8↓</button><button class="ed" data-edit="shorter" data-value="0" title="Вдвое короче">Короче</button><button class="ed" data-edit="longer" data-value="0" title="Вдвое длиннее">Длиннее</button><button class="ed" data-edit="add" data-value="0" title="Добавить ноту в аккорд">+ нота</button><button class="ed" data-edit="delete" data-value="0" title="Заменить паузой">Удалить</button><button class="ed" data-edit="stacc" data-value="0" title="Стаккато">Стаккато</button><button class="ed" data-edit="hairpin" data-value="cres" title="Крещендо до конца такта">&lt; крещ.</button><button class="ed" data-edit="hairpin" data-value="dim" title="Диминуэндо до конца такта">&gt; дим.</button><select id="edDyn" class="ed" aria-label="Громкость с этой ноты"><option value="">Оттенок</option><option>pp</option><option>p</option><option>mp</option><option>mf</option><option>f</option><option>ff</option></select><select id="edFinger" class="ed" aria-label="Каким пальцем играть"><option value="">Палец</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option value="0">Убрать</option></select><button id="undo" aria-label="Отменить"><svg aria-hidden="true"><use href="#i-undo"/></svg></button><button id="edClose" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="lessons" class="panel" hidden>
+  <div class="sheethead"><button id="lessonsBack" class="round" aria-label="К списку тем"><svg aria-hidden="true"><use href="#i-undo"/></svg></button><h2 id="lessonTitle">Теория</h2><button class="paperToggle round" aria-label="Белый или черный нотный лист" title="Белый или черный лист"><svg aria-hidden="true"><use href="#i-contrast"/></svg></button><button id="lessonsClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div id="lessonBody"></div>
+</div>
+<div id="trainer" class="panel" hidden>
+  <div class="sheethead"><button class="paperToggle round" aria-label="Белый или черный нотный лист" title="Белый или черный лист"><svg aria-hidden="true"><use href="#i-contrast"/></svg></button><h2>Читаем ноты</h2><button id="trainerClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="trainerOptions"><select id="trClef" aria-label="Ключ"><option value="treble">Скрипичный</option><option value="bass">Басовый</option><option value="both">Оба ключа</option></select><select id="trRange" aria-label="Сложность"><option value="staff">На стане</option><option value="ledger">С добавочными</option></select><label>Знаки <input id="trAccid" type="checkbox"></label></div>
+  <div id="trNote" class="example"></div>
+  <div id="trAnswer" role="status"></div>
+  <div id="trButtons"></div>
+  <small id="trScore"></small>
+</div>
+<div id="scales" class="panel" hidden>
+  <div class="sheethead"><h2>Гаммы и аккорды</h2><button id="scalesClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <label class="row">Упражнение <select id="scKind"><option value="scale">Гамма</option><option value="arpeggio">Арпеджио</option><option value="chords">Аккорды I–IV–V–I</option></select></label>
+  <label class="row">Лад <select id="scMode"><option value="major">Мажор</option><option value="minor">Минор (гармонический)</option></select></label>
+  <label class="row">Тональность <select id="scKey"></select></label>
+  <label class="row" id="scOctRow">Октавы <select id="scOct"><option value="1">Одна</option><option value="2">Две</option></select></label>
+  <label class="row">Руки <select id="scHands"><option value="right">Правая</option><option value="left">Левая</option><option value="both">Обе</option></select></label>
+  <button id="scGo" class="choice"><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>Открыть упражнение</b><span>Падающие ноты и нотный лист с пальцами</span></span></button>
+</div>
+<div id="ear" class="panel" hidden>
+  <div class="sheethead"><h2>Тренируем слух</h2><button id="earClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <select id="earMode" aria-label="Что угадывать"><option value="easy">Интервалы: проще</option><option value="all">Все интервалы</option><option value="chords">Аккорды</option></select>
+  <button id="earAgain" class="choice"><svg aria-hidden="true"><use href="#i-play"/></svg><span><b>Прослушать ещё раз</b></span></button>
+  <div id="earAnswer" role="status"></div>
+  <div id="earButtons"></div>
+  <small id="earScore"></small>
+</div>
+<div id="drills" class="panel" hidden>
+  <div class="sheethead"><h2>Тренажеры</h2><button id="drillsClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <button id="trainerStart" class="choice"><svg aria-hidden="true"><use href="#i-eye"/></svg><span><b>Читаем ноты</b><span>Тренажер: увидели ноту, нажали клавишу</span></span></button>
+  <button id="earStart" class="choice"><svg aria-hidden="true"><use href="#i-ear"/></svg><span><b>Тренируем слух</b><span>Угадайте интервал или аккорд</span></span></button>
+  <button id="fingersOpen" class="choice"><svg aria-hidden="true"><use href="#i-free"/></svg><span><b>Упражнения для пальцев</b><span>Рисунки на пять клавиш с аппликатурой</span></span></button>
+  <button id="sightOpen" class="choice"><svg aria-hidden="true"><use href="#i-glasses"/></svg><span><b>Чтение с листа</b><span>Новая мелодия каждый раз, пять уровней</span></span></button>
+  <button data-drill="rhythm" class="choice"><svg aria-hidden="true"><use href="#i-drum"/></svg><span><b>Ритм</b><span>Отстучите то, что написано</span></span></button>
+  <button data-drill="chords" class="choice"><svg aria-hidden="true"><use href="#i-chord"/></svg><span><b>Аккорды</b><span>Соберите аккорд по названию</span></span></button>
+  <button data-drill="intervals" class="choice"><svg aria-hidden="true"><use href="#i-interval"/></svg><span><b>Интервалы на клавиатуре</b><span>Постройте интервал от ноты</span></span></button>
+  <button data-drill="keys" class="choice"><svg aria-hidden="true"><use href="#i-sharp"/></svg><span><b>Тональности</b><span>Узнайте по знакам у ключа</span></span></button>
+</div>
+<div id="drill" class="panel" hidden>
+  <div class="sheethead"><button id="drillBack" class="round" aria-label="К списку тем"><svg aria-hidden="true"><use href="#i-undo"/></svg></button><h2 id="drillTitle"></h2><button id="drillClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <select id="drillLevel" aria-label="Сложность"></select>
+  <small id="drillAsk"></small>
+  <h3 id="drillTask"></h3>
+  <div id="drillNote" class="example"></div>
+  <div id="drillAnswer" role="status"></div>
+  <p id="drillWhy" class="why"></p>
+  <div id="drillButtons"></div>
+  <small id="drillScore"></small>
+</div>
+<div id="metronome" class="panel" hidden>
+  <div class="sheethead"><h2>Метроном</h2><button id="metClose" class="round" aria-label="Свернуть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div id="metDots" aria-hidden="true"></div>
+  <div class="metTempo"><button id="metLess" aria-label="Медленнее">−</button><div><b id="metBpm">80</b><small>ударов в минуту</small></div><button id="metMore" aria-label="Быстрее">+</button></div>
+  <input id="metSlider" type="range" min="30" max="240" value="80" aria-label="Темп метронома">
+  <div class="metButtons"><button id="metStart">Старт</button><button id="metTap">Настучать темп</button></div>
+  <label class="row">Долей в такте <select id="metBeats"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label>
+  <label class="row">Дробление <select id="metSub"><option value="1">Только доли</option><option value="2">Восьмые</option><option value="3">Триоли</option><option value="4">Шестнадцатые</option></select></label>
+  <label class="row">Ускорять на 4 каждые 4 такта <input id="metFaster" type="checkbox"></label>
+  <label class="row">До темпа <input id="metTarget" type="number" min="30" max="240" value="120"></label>
+</div>
+<div id="jam" class="panel" hidden>
+  <div class="sheethead"><h2>Свободная игра</h2><button id="jamClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p class="small">Выберите звук, лад или аккорд: нужные клавиши отметятся точками. Играйте любые мелодии, ошибиться нельзя.</p>
+  <label class="row">Основной звук <select id="jamRoot"></select></label>
+  <label class="row">Что показывать <select id="jamKind"></select></label>
+  <p id="jamInfo" class="small"></p>
+  <div class="actions"><button id="jamShow" class="main">Показывать на клавишах</button><button id="jamOff">Выключить</button></div>
+</div>
+<div id="remind" class="panel" hidden>
+  <div class="sheethead"><h2>Напоминание</h2><button id="remindClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p class="small">Сайт не может сам присылать уведомления, пока закрыт. Зато календарь телефона может: приложение создаёт ежедневное событие со звуком и ссылкой на Piano Flow.</p>
+  <label class="row">Время <input id="remindTime" type="time" value="19:00"></label>
+  <label class="row">Длительность <select id="remindLen"><option value="10">10 минут</option><option value="15">15 минут</option><option value="30" selected>30 минут</option><option value="60">час</option></select></label>
+  <div class="actions"><button id="remindMake" class="main">Добавить в календарь</button></div>
+  <p class="small">Скачается файл, откройте его и подтвердите добавление. Цель на день задаётся в «Истории».</p>
+</div>
+<div id="jamChip" hidden><button id="jamChipOpen"><span id="jamChipText"></span></button><button id="jamChipStop" aria-label="Выключить подсветку"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="metroChip" hidden><button id="metroChipOpen"><span id="metroChipText"></span></button><button id="metroChipStop" aria-label="Остановить метроном"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="sight" class="panel" hidden>
+  <div class="sheethead"><button id="sightBackHub" class="round" aria-label="К списку тем"><svg aria-hidden="true"><use href="#i-undo"/></svg></button><h2>Чтение с листа</h2><button id="sightClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p class="why">Приложение придумывает новую мелодию на 4 такта и ждёт каждую ноту. Клавиши не подсвечиваются: читайте по нотам. Сначала просмотрите ключ, знаки и самые трудные места.</p>
+  <div id="sightLevels"></div>
+</div>
+<div id="sightBar" hidden><span id="sightText" role="status"></span><button id="sightNext">Новая мелодия</button><button id="sightExit">Закончить</button></div>
+<div id="course" class="panel" hidden>
+  <div class="sheethead"><h2>Курс с нуля</h2><button id="courseClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="goalLine"><i id="courseBar"></i></div>
+  <p id="courseProgress" class="why"></p>
+  <div id="courseBody"></div>
+</div>
+<div id="accomp" class="panel" hidden>
+  <div class="sheethead"><h2>Подыгрывание по аккордам</h2><button id="accompClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <p class="why">Здесь не ноты песни, а партия для подыгрывания: по аккордам собираются бас и аккорды. Ноты песни из записи получаются в меню «Из аудио».</p>
+  <label class="choice file"><svg aria-hidden="true"><use href="#i-wave"/></svg><span><b>Определить аккорды из записи</b><span>MP3, WAV, M4A. Или впишите аккорды сами</span></span><input id="acFile" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.mp4"></label>
+  <small>Для минуса сначала выберите, сколько долей в такте.</small>
+  <p id="accompStatus" class="why" role="status"></p>
+  <div id="acTempoFix" class="metButtons" hidden><button id="acHalf">Темп вдвое медленнее</button><button id="acDouble">Темп вдвое быстрее</button></div>
+  <textarea id="acChords" rows="5" spellcheck="false" autocapitalize="off" aria-label="Аккорды по тактам" placeholder="Am | F | C | G"></textarea>
+  <small>Черта разделяет такты, два аккорда в такте пишутся через пробел, «-» это пауза. Примеры: C, Am, F#m, Bb, G7, Dm7, Csus4, C/E.</small>
+  <label class="row">Долей в такте <select id="acBeats"><option value="4">4</option><option value="3">3</option><option value="2">2</option></select></label>
+  <label class="row">Темп <input id="acBpm" type="number" min="40" max="220" value="90"></label>
+  <label class="row">Рисунок <select id="acStyle"><option value="hold">Долгие аккорды</option><option value="pulse" selected>Бас и аккорды</option><option value="arp">Перебор</option></select></label>
+  <label class="row">Кто играет <select id="acHands"><option value="both">Обе руки</option><option value="left">Только левая, правая свободна</option></select></label>
+  <button id="acGo" class="choice">Построить ноты</button>
+</div>
+<div id="recorder" class="panel" hidden>
+  <div class="sheethead"><h2 id="recTitle">Запись в ноты</h2><button id="recClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <label class="row">Темп <input id="recBpm" type="number" min="30" max="220" value="80"></label>
+  <label class="row">Долей в такте <select id="recBeats"><option value="4">4</option><option value="3">3</option><option value="2">2</option></select></label>
+  <label class="row">Самая короткая нота <select id="recGrid"><option value="4">Шестнадцатая</option><option value="2">Восьмая</option></select></label>
+  <label class="row">Распознавать триоли <input id="recTriplets" type="checkbox" checked></label>
+  <div class="recNew" id="recBackBox"><label class="choice file"><svg aria-hidden="true"><use href="#i-wave"/></svg><span><b>Записывать под минус</b><span>MP3, WAV, M4A: он зазвучит после отсчёта</span></span><input id="recBack" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.mp4"></label><p id="recBackText" class="why">Файл не выбран: запись пойдёт под метроном.</p><button id="recBackClear" class="chip" hidden>Убрать минус</button></div>
+  <label class="row recNew">Метроном во время записи <input id="recClick" type="checkbox" checked></label>
+  <label class="row recFix">Тональность <select id="recKey"><option value="">Определить самой</option></select></label>
+  <label class="row recFix">Правая рука начинается с <select id="recSplit"></select></label>
+  <button id="recStart" class="choice recNew">Начать запись</button>
+  <button id="recApply" class="choice recFix">Пересобрать ноты</button>
+  <small class="recFix">Пересборка заменяет ноты этой записи, включая ваши исправления в редакторе.</small>
+</div>
+<button id="recBar" hidden aria-label="Идёт запись. Нажмите, чтобы остановить"><i class="red"></i><b>REC</b><span id="recWhere"></span><span id="recDots" aria-hidden="true"></span></button>
+<div id="photoSet" role="dialog" aria-modal="true" aria-label="Страницы нот" hidden><div class="sheet"><h3>Страницы нот</h3><p>Порядок страниц = порядок в пьесе. Стрелками переставьте.</p><div id="photoList"></div><div class="row"><button id="photoMore" class="tool">Добавить ещё</button><button id="photoGo" class="tool primary">Распознать</button></div><button id="photoCancel" class="plain">Отмена</button></div></div>
+<div id="audioAsk" role="dialog" aria-modal="true" aria-label="Что записано в файле" hidden><div class="sheet"><h3>Что записано в файле?</h3><p>От этого зависит, как строго отбирать ноты.</p>
+<button data-mode="piano"><b>Пианино или один инструмент</b><small>Лучший результат. Сохраняет аккорды.</small></button>
+<button data-mode="melody"><b>Только мелодия</b><small>Голос или соло: оставляет одну линию.</small></button>
+<button data-mode="song"><b>Песня целиком</b><small>Голос, бас, аккомпанемент: меньше лишних нот.</small></button>
+<button data-mode="chords"><b>Нужны только аккорды</b><small>Не ноты песни, а партия для подыгрывания: бас и аккорды.</small></button>
+<button id="audioCancel">Отмена</button></div></div>
+<div id="welcome" role="dialog" aria-modal="true" aria-labelledby="welTitle" hidden><div class="sheet"><div id="welPic"></div><h3 id="welTitle"></h3><p id="welText"></p><div id="welDots"></div><button id="welNext" class="main"></button><button id="welSkip">Пропустить</button></div></div>
+<div id="recAsk" role="alertdialog" aria-modal="true" aria-labelledby="recAskTitle" hidden><div class="sheet"><h3 id="recAskTitle">Остановить запись?</h3><p>Ноты появятся на листе.</p><button id="recStop" class="main">Остановить</button><button id="recKeep">Продолжить</button><button id="recCancel" class="bad">Удалить запись</button></div></div>
+<div id="recLive" aria-label="Что вы играете"></div>
+<div id="recDone" hidden><span id="recSummary" role="status"></span><button id="recAdjust">Настроить</button><button id="recListen">Как сыграно</button><button id="recPlayIt">Играть со звёздами</button><button id="recMidi">Скачать MIDI</button><button id="recHide" aria-label="Скрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="fingerPanel" class="panel" hidden>
+  <div class="sheethead"><button id="fingersBack" class="round" aria-label="К списку тем"><svg aria-hidden="true"><use href="#i-undo"/></svg></button><h2>Упражнения для пальцев</h2><button id="fingersClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <label class="row">Упражнение <select id="fgPattern"></select></label>
+  <p id="fgWhy" class="why"></p>
+  <label class="row">Руки <select id="fgHands"><option value="both">Обе вместе</option><option value="right">Правая</option><option value="left">Левая</option></select></label>
+  <label class="row">Темп <select id="fgTempo"><option value="50">Медленно</option><option value="70" selected>Средне</option><option value="90">Быстро</option><option value="110">Очень быстро</option></select></label>
+  <small>Рисунок повторяется на пяти соседних позициях: от до, ре, ми, фа и соль. Цифры у нот — пальцы, у левой руки считаются так же: 1 большой, 5 мизинец.</small>
+  <button id="fgGo" class="choice">Построить упражнение</button>
+</div>
+<div id="history" class="panel" hidden>
+  <div class="sheethead"><h2>История</h2><button id="historyClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div id="historyBody"></div>
+  <div class="actions"><button id="backup">Сохранить копию</button><label class="file">Загрузить копию<input id="restore" type="file" accept=".json"></label></div>
+</div>
+<div id="octaves" hidden><button id="octDown" aria-label="Октавой ниже" title="Октавой ниже">‹</button><button id="octUp" aria-label="Октавой выше" title="Октавой выше">›</button></div>
+<div id="status" role="status"></div>
+<div id="settings" class="panel" hidden>
+  <div class="sheethead"><h2>Меню</h2><button id="close" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <button id="connect" class="pianoCard"><svg aria-hidden="true"><use href="#i-piano"/></svg><span class="what"><span class="t">Подключить пианино</span><span class="sub">NUX по USB или Bluetooth</span></span><i class="dot"></i></button>
+  <details class="group" id="gPiano"><summary>Настройки пианино</summary>
+    <label class="row">Куда звучать <select id="out"><option value="">Из браузера</option></select></label>
+    <label class="row">Тембр на пианино <select id="program"><option value="">Не менять</option><option value="0">Рояль</option><option value="4">Электропиано</option><option value="6">Клавесин</option><option value="8">Челеста</option><option value="10">Музыкальная шкатулка</option><option value="11">Вибрафон</option><option value="16">Электроорган</option><option value="19">Церковный орган</option><option value="21">Аккордеон</option><option value="24">Гитара</option><option value="48">Струнные</option></select></label>
+    <label class="row">Номер тембра вручную <input id="programNum" type="number" min="1" max="128" placeholder="1–128"></label>
+    <label class="row">Громкость пианино <input id="pianoVolume" type="range" min="0" max="127" step="1" value="100"></label>
+    <label class="row">Озвучивать мои клавиши <input id="monitor" type="checkbox"></label>
+  </details>
+  <h3 id="hLearn" class="cap">Учиться</h3>
+  <div class="grid"><button id="courseOpen" class="tool"><svg aria-hidden="true"><use href="#i-flag"/></svg><span class="t">Курс</span></button><button id="lessonsOpen" class="tool"><svg aria-hidden="true"><use href="#i-cap"/></svg><span class="t">Теория</span></button><button id="drillsOpen" class="tool"><svg aria-hidden="true"><use href="#i-target"/></svg><span class="t">Тренажеры</span></button><button id="scalesOpen" class="tool"><svg aria-hidden="true"><use href="#i-stairs"/></svg><span class="t">Гаммы</span></button><button id="jamOpen" class="tool"><svg aria-hidden="true"><use href="#i-spark"/></svg><span class="t">Свободная</span></button><button id="metOpen" class="tool"><svg aria-hidden="true"><use href="#i-tempo"/></svg><span class="t">Метроном</span></button></div>
+  <h3 id="hFiles" class="cap">Ноты и записи</h3>
+  <div class="grid"><button id="lib" class="tool"><svg aria-hidden="true"><use href="#i-library"/></svg><span class="t">Пьесы</span></button><label class="tool file"><svg aria-hidden="true"><use href="#i-folder"/></svg><span class="t">Открыть</span><input id="midiFile" type="file" accept=".mid,.midi,.mxl,.xml,.musicxml,.mei,audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.mp4"></label><button id="audioOpen" class="tool"><svg aria-hidden="true"><use href="#i-wave"/></svg><span class="t">Из аудио</span></button><input id="audioFile" type="file" hidden accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.mp4"><button id="photoOpen" class="tool"><svg aria-hidden="true"><use href="#i-camera"/></svg><span class="t">Из фото / PDF</span></button><input id="photoFile" type="file" hidden multiple accept="image/*,application/pdf,.pdf"><button id="rec" class="tool"><svg aria-hidden="true"><use href="#i-rec"/></svg><span class="t">Запись</span></button><button id="historyOpen" class="tool"><svg aria-hidden="true"><use href="#i-history"/></svg><span class="t">История</span></button><button id="remindOpen" class="tool"><svg aria-hidden="true"><use href="#i-bell"/></svg><span class="t">Напомнить</span></button><button id="newPiece" class="tool"><svg aria-hidden="true"><use href="#i-score"/></svg><span class="t">Новая пьеса</span></button><button id="guideOpen" class="tool"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="t">Инструкция</span></button><button id="demo" class="tool"><svg aria-hidden="true"><use href="#i-star"/></svg><span class="t">Пример</span></button></div>
+  <details class="group" id="gSong" open><summary>Эта пьеса</summary>
+    <div id="song"></div>
+    <div class="row">Руки <div class="seg" role="group" aria-label="Руки"><button data-hand="left" aria-pressed="false">Левая</button><button data-hand="both" aria-pressed="true">Обе</button><button data-hand="right" aria-pressed="false">Правая</button></div><select id="hand" hidden><option value="both"></option><option value="right"></option><option value="left"></option></select></div>
+    <div class="row">Темп <label class="tempoctl" title="Темп"><svg aria-hidden="true"><use href="#i-tempo"/></svg><input id="speed" type="range" min="0.25" max="2" step="0.05" value="1" aria-label="Темп"><span id="speedText">100%</span></label></div>
+    <div class="row" id="trRow">Тональность <span class="stepper"><button id="trDown" aria-label="Ниже на полутон">−</button><span id="trText">как в нотах</span><button id="trUp" aria-label="Выше на полутон">+</button><button id="trReset" class="small" hidden aria-label="Вернуть как в нотах">Сброс</button></span></div>
+    <div class="row">Учить такты <span><input id="barFrom" type="number" min="1" value="1" aria-label="С такта"> – <input id="barTo" type="number" min="1" value="4" aria-label="По такт"></span></div>
+    <label class="row">Ускорять после чистого круга <input id="faster" type="checkbox"></label>
+    <button id="practice" class="choice">Повторять эти такты</button>
+    <div id="loopRow" class="row">Свой отрезок<span class="pair"><button id="loopA" class="chip"><svg aria-hidden="true"><use href="#i-a"/></svg><span class="t">Начало</span></button><button id="loopB" class="chip"><svg aria-hidden="true"><use href="#i-b"/></svg><span class="t">Конец</span></button></span></div>
+    <button id="autoFinger" class="choice"><svg aria-hidden="true"><use href="#i-hand"/></svg><span><b>Подобрать пальцы</b><span>Цифры появятся на падающих нотах</span></span></button>
+    <div id="weakRow" hidden><small id="weakList"></small><button id="weakPractice" class="choice">Повторить самые трудные</button></div>
+    <div id="takeRow" hidden><small>Моя последняя игра: послушать</small><button data-take="mine">Только я</button><button data-take="original">Оригинал</button><button data-take="both">Вместе</button><button id="takeSave">Скачать MIDI</button></div>
+    <label class="row">Щелчки метронома при игре пьесы <input id="metro" type="checkbox"></label>
+    <label class="row" id="splitRow" hidden>Деление на руки <select id="handSplit"><option value="auto">Само (по пальцам и положению руки)</option><option value="pitch">По высоте (граница До4)</option><option value="tracks">По дорожкам файла</option></select></label>
+    <div class="grid"><button id="save" class="tool"><svg aria-hidden="true"><use href="#i-midi"/></svg><span class="t">Скачать MIDI</span></button><button id="saveScore" class="tool"><svg aria-hidden="true"><use href="#i-sheet"/></svg><span class="t">Скачать ноты</span></button><button id="print" class="tool"><svg aria-hidden="true"><use href="#i-print"/></svg><span class="t">Печать</span></button></div>
+  </details>
+  <details class="group" id="gView"><summary>Вид</summary>
+    <div class="row">Нотный лист <div class="seg" role="group" aria-label="Нотный лист"><button data-paper="dark" aria-pressed="true">Черный</button><button data-paper="light" aria-pressed="false">Белый</button></div></div>
+    <label class="row">Цвет правой руки <input id="colorR" type="color" value="#64d2ff"></label>
+    <label class="row">Цвет левой руки <input id="colorL" type="color" value="#ff6482"></label>
+    <label class="row">Попадание в клавишу <select id="fx"><option value="burn">Сгорание</option><option value="spark">Искры</option><option value="off">Выкл.</option></select></label>
+    <label class="row">Крупный интерфейс <input id="bigUi" type="checkbox"></label>
+    <label class="row">Для левши (меню слева) <input id="lefty" type="checkbox"></label>
+    <label class="row">Показывать педаль <input id="pedalShow" type="checkbox" checked></label>
+    <label class="row">Цвет педали <input id="colorP" type="color" value="#ffffff"></label>
+    <label class="row">Названия нот <input id="names" type="checkbox" checked></label>
+    <label class="row">Сила нажатия яркостью <input id="dyn" type="checkbox" checked></label>
+    <label class="row">Показывать пальцы <input id="fingers" type="checkbox" checked></label>
+    <label class="row">Показывать «Играете» и «Дальше» <input id="showCard" type="checkbox" checked></label>
+    <label class="row">Клавиатура <select id="size"><option value="21-108">88 клавиш</option><option value="28-103">76 клавиш</option><option value="36-96">61 клавиша</option><option value="36-84">49 клавиш</option></select></label>
+    <label class="row">Только нужные клавиши <input id="zoom" type="checkbox"></label>
+    <button id="full"><svg aria-hidden="true"><use href="#i-full"/></svg>На весь экран</button>
+  </details>
+  <details class="group" id="gSound"><summary>Звук приложения</summary>
+    <label class="row">Инструмент <select id="timbre">
+    <option value="grand">Рояль</option><option value="harpsichord">Клавесин</option><option value="church_organ">Церковный орган</option>
+    <option value="drawbar_organ">Электроорган</option><option value="electric_piano_1">Электропиано</option><option value="celesta">Челеста</option>
+    <option value="vibraphone">Вибрафон</option><option value="music_box">Музыкальная шкатулка</option><option value="string_ensemble_1">Струнные</option>
+    <option value="accordion">Аккордеон</option><option value="acoustic_guitar_nylon">Гитара</option></select></label>
+    <label class="row">Громкость <input id="volume" type="range" min="0" max="1.5" step="0.05" value="0.9"></label>
+    <label class="row">Эхо зала <input id="reverb" type="range" min="0" max="0.8" step="0.05" value="0.2"></label>
+  </details>
+  <small>Ноты: библиотека MuseTrainer (общественное достояние), гравировка Verovio. Звуки: Salamander Grand Piano (A. Holm) и FluidR3 GM, лицензия CC BY.</small>
+  <button id="welcomeAgain" class="linkBtn">Показать знакомство</button> <small id="version">Версия 71</small>
+</div>
+<div id="result" class="panel" hidden></div>
+<div id="start" class="panel">
+  <button id="startClose" class="round" aria-label="Закрыть"><svg aria-hidden="true"><use href="#i-close"/></svg></button>
+  <h2>Что сыграем?</h2>
+  <button id="connectStart" class="pianoCard"><svg aria-hidden="true"><use href="#i-piano"/></svg><span class="what"><span class="t">Подключить пианино</span><span class="sub">NUX по USB или Bluetooth</span></span><i class="dot"></i></button>
+  <button id="courseStart" class="choice"><svg aria-hidden="true"><use href="#i-flag"/></svg><span><b>Курс с нуля</b><span>План на каждый день: теория, упражнения и пьесы по порядку</span></span></button>
+  <p id="todayLine" class="small"></p>
+  <div id="myRecords"></div>
+  <div id="pieces"></div>
+  <h3 class="cap" id="easyHead">Для начинающих</h3>
+  <div id="easyPieces"></div>
+  <button id="startDemo" class="choice"><svg aria-hidden="true"><use href="#i-note"/></svg><span><b>Ода к радости</b><span>Бетховен, простое переложение</span></span></button>
+  <label class="choice file"><svg aria-hidden="true"><use href="#i-folder"/></svg><span><b>Свой файл</b><span>MusicXML, MXL, MEI или MIDI</span></span><input id="midiFile2" type="file" accept=".mid,.midi,.mxl,.xml,.musicxml,.mei,audio/*,.mp3,.m4a,.aac,.wav,.ogg,.flac,.mp4"></label>
+  <button id="accompStart" class="choice"><svg aria-hidden="true"><use href="#i-headphones"/></svg><span><b>Аккорды и подыгрывание</b><span>Партия для подыгрывания по аккордам из записи или вашим</span></span></button><button id="drillsStart" class="choice"><svg aria-hidden="true"><use href="#i-target"/></svg><span><b>Тренажеры</b><span>Ноты, слух, ритм, аккорды, интервалы, тональности</span></span></button><button id="scalesStart" class="choice"><svg aria-hidden="true"><use href="#i-stairs"/></svg><span><b>Гаммы и аккорды</b><span>С аппликатурой, во многих тональностях</span></span></button><button id="lessonsStart" class="choice"><svg aria-hidden="true"><use href="#i-cap"/></svg><span><b>Теория</b><span>Короткие уроки: ключи, ноты, знаки, ритм, с проверкой</span></span></button><button id="free" class="choice"><svg aria-hidden="true"><use href="#i-free"/></svg><span><b>Свободная игра</b><span>Нажимайте клавиши и смотрите ноты</span></span></button>
+</div>
+
+<script src="js/state.js"></script>
+<script src="js/library.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/input.js"></script>
+<script src="js/midi-file.js"></script>
+<script src="js/player.js"></script>
+<script src="js/score.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/draw.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/history.js"></script>
+<script src="js/practice.js"></script>
+<script src="js/lessons.js"></script>
+<script src="js/lessons-more.js"></script>
+<script src="js/weak.js"></script>
+<script src="js/trainer.js"></script>
+<script src="js/quiz.js"></script>
+<script src="js/scales.js"></script>
+<script src="js/progress.js"></script>
+<script src="js/take.js"></script>
+<script src="js/device.js"></script>
+<script src="js/drills.js"></script>
+<script src="js/metronome.js"></script>
+<script src="js/sight.js"></script>
+<script src="js/course.js"></script>
+<script src="js/chords-audio.js"></script>
+<script src="js/accomp.js"></script>
+<script src="js/fingers.js"></script>
+<script src="js/audio-clean.js"></script>
+<script src="js/game.js"></script>
+<script src="js/jam.js"></script>
+<script src="js/remind.js"></script>
+<script src="js/transpose.js"></script>
+<script src="js/welcome.js"></script><script src="js/guide.js"></script><script src="js/nav.js"></script><script src="js/ui-mode.js"></script><script src="js/autofinger.js"></script>
+<script src="js/hands.js"></script><script src="js/beginner.js"></script><script src="js/omr.js"></script><script src="js/photo.js"></script>
+<script src="js/notate.js"></script>
+<script src="js/rec.js"></script>
+<script src="js/help.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
